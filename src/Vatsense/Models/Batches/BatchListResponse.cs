@@ -102,17 +102,20 @@ class BatchListResponseFromRaw : IFromRawJson<BatchListResponse>
 [JsonConverter(typeof(JsonModelConverter<BatchListData, BatchListDataFromRaw>))]
 public sealed record class BatchListData : JsonModel
 {
-    public IReadOnlyList<Batch>? Data
+    /// <summary>
+    /// The batches on this page, newest first.
+    /// </summary>
+    public IReadOnlyList<Batch>? Batches
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNullableStruct<ImmutableArray<Batch>>("data");
+            return this._rawData.GetNullableStruct<ImmutableArray<Batch>>("batches");
         }
         init
         {
             this._rawData.Set<ImmutableArray<Batch>?>(
-                "data",
+                "batches",
                 value == null ? null : ImmutableArray.ToImmutableArray(value)
             );
         }
@@ -161,7 +164,7 @@ public sealed record class BatchListData : JsonModel
     /// <inheritdoc/>
     public override void Validate()
     {
-        foreach (var item in this.Data ?? [])
+        foreach (var item in this.Batches ?? [])
         {
             item.Validate();
         }

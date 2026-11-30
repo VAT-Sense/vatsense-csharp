@@ -104,7 +104,7 @@ long after = 0;
 while (true)
 {
     var page = (await client.Batches.Results(batch.ID!, new() { After = after, Limit = 1000 })).Data!;
-    foreach (var row in page.Data!)
+    foreach (var row in page.Results!)
     {
         Console.WriteLine($"{row.VatNumber} {row.Result} {row.CompanyName}");
     }

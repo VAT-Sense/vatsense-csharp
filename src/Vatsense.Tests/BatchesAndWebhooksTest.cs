@@ -134,7 +134,7 @@ public class BatchesAndWebhooksTest
     public async Task List_SendsQuery()
     {
         var (client, sent) = Capture(
-            "{\"success\":true,\"code\":200,\"data\":{\"data\":[{\"id\":\"bat_1\"}],\"page\":2,\"limit\":10,\"total\":11,\"has_more\":false}}"
+            "{\"success\":true,\"code\":200,\"data\":{\"object\":\"list\",\"batches\":[{\"id\":\"bat_1\"}],\"page\":2,\"limit\":10,\"total\":11,\"has_more\":false}}"
         );
 
         var page = await client.Batches.List(
@@ -145,7 +145,7 @@ public class BatchesAndWebhooksTest
         var query = sent.Single().Request.RequestUri!.Query;
         Assert.Contains("page=2", query);
         Assert.Contains("limit=10", query);
-        Assert.Equal("bat_1", page.Data!.Data!.Single().ID);
+        Assert.Equal("bat_1", page.Data!.Batches!.Single().ID);
         Assert.Equal(11, page.Data.Total);
         page.Validate();
     }
@@ -204,7 +204,7 @@ public class BatchesAndWebhooksTest
     public async Task Results_PagesAndReadsRows()
     {
         var (client, sent) = Capture(
-            "{\"success\":true,\"code\":200,\"data\":{\"data\":[{\"row\":1,\"vat_number\":\"GB288305674\",\"result\":\"valid\",\"confirmation_number\":\"VS-1\",\"match\":{\"result\":\"likely\",\"score\":90,\"fields\":{\"name\":{\"sent\":\"Weio\",\"result\":\"match\",\"score\":100,\"vies\":\"WEIO LTD\"}}}}],\"has_more\":true,\"next_after\":1}}"
+            "{\"success\":true,\"code\":200,\"data\":{\"object\":\"list\",\"results\":[{\"row\":1,\"vat_number\":\"GB288305674\",\"result\":\"valid\",\"confirmation_number\":\"VS-1\",\"match\":{\"result\":\"likely\",\"score\":90,\"fields\":{\"name\":{\"sent\":\"Weio\",\"result\":\"match\",\"score\":100,\"vies\":\"WEIO LTD\"}}}}],\"has_more\":true,\"next_after\":1}}"
         );
 
         var page = await client.Batches.Results(
@@ -216,7 +216,7 @@ public class BatchesAndWebhooksTest
         var uri = sent.Single().Request.RequestUri!;
         Assert.Equal("/batches/bat_1/results", uri.AbsolutePath);
         Assert.Contains("after=0", uri.Query);
-        var row = page.Data!.Data!.Single();
+        var row = page.Data!.Results!.Single();
         Assert.Equal("valid", row.Result);
         Assert.Equal("VS-1", row.ConfirmationNumber);
         Assert.Equal(100, row.Match!.Fields!["name"].Score);
