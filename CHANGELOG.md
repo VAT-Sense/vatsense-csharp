@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/VAT-Sense/vatsense-csharp/compare/v0.4.1...v0.5.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#12](https://github.com/VAT-Sense/vatsense-csharp/issues/12)) ([1a29651](https://github.com/VAT-Sense/vatsense-csharp/commit/1a296514d4b7be7ca5fc7bddbfda21e81a3de2cb))
+
 ## [0.4.1](https://github.com/VAT-Sense/vatsense-csharp/compare/v0.4.0...v0.4.1) (2026-11-30)
 
 
