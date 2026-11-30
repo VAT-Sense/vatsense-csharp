@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/VAT-Sense/vatsense-csharp/compare/v0.4.0...v0.4.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **batches:** read list rows from batches and result rows from results ([#10](https://github.com/VAT-Sense/vatsense-csharp/issues/10)) ([27d39d8](https://github.com/VAT-Sense/vatsense-csharp/commit/27d39d8ae541fd3dbca8a24d72e7115a82f6b479))
+
 ## [0.4.0](https://github.com/VAT-Sense/vatsense-csharp/compare/v0.3.1...v0.4.0) (2026-11-22)
 
 
