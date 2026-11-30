@@ -76,6 +76,29 @@ public record class ValidateCheckParams : ParamsBase
     }
 
     /// <summary>
+    /// Send <c>true</c> to include a <c>confirmation_number</c> in this answer, or
+    /// <c>false</c> to leave it out, whatever your account's request defaults say. Leave
+    /// it unset to follow the defaults.
+    /// </summary>
+    public bool? ConfirmationNumber
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableStruct<bool>("confirmation_number");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("confirmation_number", value);
+        }
+    }
+
+    /// <summary>
     /// Send <c>true</c> with <see cref="RequesterVatNumber"/> if you would rather have an
     /// answer than wait for a consultation number. When VIES cannot answer for the
     /// number's country and that country has a national register fallback, the answer

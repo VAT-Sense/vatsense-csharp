@@ -127,6 +127,12 @@ public sealed class VatSenseClient : IVatSenseClient
         get { return _batches.Value; }
     }
 
+    readonly Lazy<IConfirmationService> _confirmations;
+    public IConfirmationService Confirmations
+    {
+        get { return _confirmations.Value; }
+    }
+
     public void Dispose() => this.HttpClient.Dispose();
 
     public VatSenseClient()
@@ -142,6 +148,7 @@ public sealed class VatSenseClient : IVatSenseClient
         _usage = new(() => new UsageService(this));
         _sandbox = new(() => new SandboxService(this));
         _batches = new(() => new BatchService(this));
+        _confirmations = new(() => new ConfirmationService(this));
     }
 
     public VatSenseClient(ClientOptions options)
@@ -270,6 +277,12 @@ public sealed class VatSenseClientWithRawResponse : IVatSenseClientWithRawRespon
     public IBatchServiceWithRawResponse Batches
     {
         get { return _batches.Value; }
+    }
+
+    readonly Lazy<IConfirmationServiceWithRawResponse> _confirmations;
+    public IConfirmationServiceWithRawResponse Confirmations
+    {
+        get { return _confirmations.Value; }
     }
 
     /// <inheritdoc/>
@@ -478,6 +491,7 @@ public sealed class VatSenseClientWithRawResponse : IVatSenseClientWithRawRespon
         _usage = new(() => new UsageServiceWithRawResponse(this));
         _sandbox = new(() => new SandboxServiceWithRawResponse(this));
         _batches = new(() => new BatchServiceWithRawResponse(this));
+        _confirmations = new(() => new ConfirmationServiceWithRawResponse(this));
     }
 
     public VatSenseClientWithRawResponse(ClientOptions options)
