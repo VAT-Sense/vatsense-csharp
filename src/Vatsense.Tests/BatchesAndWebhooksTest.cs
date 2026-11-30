@@ -13,6 +13,7 @@ using Moq.Protected;
 using Vatsense;
 using Vatsense.Exceptions;
 using Vatsense.Models.Batches;
+using Vatsense.Models.Confirmations;
 using Vatsense.Models.Validate;
 
 namespace Vatsense.Tests;
@@ -279,6 +280,51 @@ public class BatchesAndWebhooksTest
         Assert.Contains("consultation_optional=true", sent.Single().Request.RequestUri!.Query);
         Assert.Equal("VS-2", result.Data!.ConfirmationNumber);
         result.Validate();
+    }
+
+    [Fact]
+    public async Task Validate_SendsConfirmationNumber()
+    {
+        var (client, sent) = Capture(
+            "{\"success\":true,\"code\":200,\"data\":{\"valid\":true,\"confirmation_number\":\"VS-TEST-5DBG-PYSH-WD3E\"}}"
+        );
+
+        await client.Validate.Check(
+            new ValidateCheckParams() { VatNumber = "DE100000016", ConfirmationNumber = true },
+            TestContext.Current.CancellationToken
+        );
+
+        Assert.Contains("confirmation_number=true", sent.Single().Request.RequestUri!.Query);
+    }
+
+    [Fact]
+    public async Task Confirmations_Retrieve_ReadsTheRecord()
+    {
+        var (client, sent) = Capture(
+            "{\"success\":true,\"code\":200,\"data\":{\"confirmation_number\":\"VS-TEST-5DBG-PYSH-WD3E\",\"test\":true,\"kind\":\"vat\",\"number\":\"DE100000016\",\"valid\":true,\"consultation_number\":null,\"source\":\"vies\",\"format\":2,\"intact\":true}}"
+        );
+
+        var result = await client.Confirmations.Retrieve(
+            "VS-TEST-5DBG-PYSH-WD3E",
+            cancellationToken: TestContext.Current.CancellationToken
+        );
+
+        Assert.Equal(HttpMethod.Get, sent.Single().Request.Method);
+        Assert.Equal(
+            "/confirmations/VS-TEST-5DBG-PYSH-WD3E",
+            sent.Single().Request.RequestUri!.AbsolutePath
+        );
+        Assert.Equal("DE100000016", result.Data!.Number);
+        Assert.True(result.Data.Intact);
+        Assert.Equal(2, result.Data.Format);
+        Assert.Null(result.Data.ConsultationNumber);
+        result.Validate();
+        await Assert.ThrowsAsync<VatSenseInvalidDataException>(() =>
+            client.Confirmations.Retrieve(
+                "",
+                cancellationToken: TestContext.Current.CancellationToken
+            )
+        );
     }
 
     const string Secret = "whsec_test";

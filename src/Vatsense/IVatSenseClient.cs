@@ -74,6 +74,11 @@ public interface IVatSenseClient : IDisposable
     ISandboxService Sandbox { get; }
 
     IBatchService Batches { get; }
+
+    /// <summary>
+    /// Confirmation numbers: the signed record behind each answered check.
+    /// </summary>
+    IConfirmationService Confirmations { get; }
 }
 
 /// <summary>
@@ -128,6 +133,8 @@ public interface IVatSenseClientWithRawResponse : IDisposable
     ISandboxServiceWithRawResponse Sandbox { get; }
 
     IBatchServiceWithRawResponse Batches { get; }
+
+    IConfirmationServiceWithRawResponse Confirmations { get; }
 
     /// <summary>
     /// Sends a request to the Vat Sense REST API.
